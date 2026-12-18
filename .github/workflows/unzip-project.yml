@@ -1,0 +1,23 @@
+name: Unzip Unity Project To Root
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project to repository root
+        run: |
+          unzip -o jianqi-unity-repo-ready.zip
+          ls -la
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "Add Unity project files to root"
+            git push
+          fi
